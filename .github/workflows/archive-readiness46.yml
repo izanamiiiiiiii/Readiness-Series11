@@ -1,0 +1,23 @@
+name: Publish Readiness 46 full Health candidate
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/archive-readiness46.yml]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify package hash and publish experimental release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          cd experimental/watchbridge/revision46
+          python3 -c 'import json,hashlib,pathlib; p=pathlib.Path("Readiness-Host46-FullHealth-EXPERIMENTAL-unsigned.ipa"); d=json.loads(p.with_suffix(".json").read_text()); assert hashlib.sha256(p.read_bytes()).hexdigest()==d["sha256"]'
+          gh release create readiness-host46-fullhealth-experimental *.ipa *.zip *.json --repo "$REPO" --target "$GITHUB_SHA" --title 'Readiness 46: full Health request before sleep setup (experimental)' --notes-file README.md --prerelease

@@ -1,0 +1,14 @@
+{
+  "revision": 46,
+  "inputRevision": 45,
+  "sha256": "cfcd3ffd10fe3a7d2cea7224f0b3b6a1d9ee9a21e7ceb116e306bd5131c22642",
+  "teamSpecific": false,
+  "sharedReadTypePolicy": true,
+  "watchAuthorizationIndependentOfSleepGate": true,
+  "watchOriginalExecutableUnchanged": true,
+  "watchOriginalBridgeUnchanged": true,
+  "fitnessCorePreservedWithUpdatedInstallName": true,
+  "physicalValidation": false,
+  "writesToHealthKit": false,
+  "installer": "Use the corrected HealthKit Windows installer from revision45; unchanged"
+}

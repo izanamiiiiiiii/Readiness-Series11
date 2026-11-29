@@ -1,0 +1,9 @@
+{
+  "packageChecks": "passed",
+  "nativeExecutableAndBridge": "byte-identical to revision45",
+  "fitnessCoreInstructions": "byte-identical to revision45",
+  "sameBundleIDs": true,
+  "noPrivateProfiles": true,
+  "sharedTypesWatchSimulatorContract": "16 resolved by SDK; passed",
+  "physicalConsentAndSleepFlowVerified": false
+}
